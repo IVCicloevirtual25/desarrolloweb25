@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú Principal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #d8c7ff, #f3e8ff);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #3b0764;
+      font-size: 2.3em;
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      width: 100%;
+      max-width: 1000px;
+      justify-items: center;
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .menu-item {
+      text-align: center;
+      transition: transform 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUpItem 1s ease forwards;
+      position: relative;
+    }
+
+    /* Retraso secuencial */
+    .menu-item:nth-child(1) { animation-delay: 0.4s; }
+    .menu-item:nth-child(2) { animation-delay: 0.5s; }
+    .menu-item:nth-child(3) { animation-delay: 0.6s; }
+    .menu-item:nth-child(4) { animation-delay: 0.7s; }
+    .menu-item:nth-child(5) { animation-delay: 0.8s; }
+    .menu-item:nth-child(6) { animation-delay: 0.9s; }
+    .menu-item:nth-child(7) { animation-delay: 1.0s; }
+    .menu-item:nth-child(8) { animation-delay: 1.1s; }
+
+    .menu-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+    }
+
+    .menu-item img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Efecto de brillo elegante */
+    .menu-item::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, transparent 70%);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 0;
+    }
+
+    .menu-item:hover::after {
+      transform: translate(-50%, -50%) scale(1.2);
+      opacity: 1;
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(130, 87, 230, 0.4);
+    }
+
+    .menu-text {
+      margin-top: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-text h3 {
+      font-size: 1.1em;
+      color: #4a0072;
+      margin-bottom: 4px;
+    }
+
+    .menu-text p {
+      font-size: 0.9em;
+      color: #6b7280;
+    }
+
+    /* Animaciones */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUpItem {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Menú Principal</h1>
+
+  <div class="menu-container">
+
+    <div class="menu-item">
+      <a href="pagina1.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 1">
+        <div class="menu-text">
+          <h3>Título 1</h3>
+          <p>Subtítulo 1</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina2.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 2">
+        <div class="menu-text">
+          <h3>Título 2</h3>
+          <p>Subtítulo 2</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina3.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 3">
+        <div class="menu-text">
+          <h3>Título 3</h3>
+          <p>Subtítulo 3</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina4.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 4">
+        <div class="menu-text">
+          <h3>Título 4</h3>
+          <p>Subtítulo 4</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina5.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 5">
+        <div class="menu-text">
+          <h3>Título 5</h3>
+          <p>Subtítulo 5</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina6.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 6">
+        <div class="menu-text">
+          <h3>Título 6</h3>
+          <p>Subtítulo 6</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina7.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 7">
+        <div class="menu-text">
+          <h3>Título 7</h3>
+          <p>Subtítulo 7</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="menu-item">
+      <a href="pagina8.html" class="menu-link">
+        <img src="https://via.placeholder.com/160" alt="Opción 8">
+        <div class="menu-text">
+          <h3>Título 8</h3>
+          <p>Subtítulo 8</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
